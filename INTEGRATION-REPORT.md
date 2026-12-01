@@ -18,7 +18,7 @@ Também havia problemas de semântica e navegação: grupos com vários pagament
 
 ## Modelo de dados atual
 
-O conjunto original tem **2.773 grupos**, **6.196 pagamentos** e valor total calculado de **R$ 3.476.174,00**. Os registros pertencem à Pactuação 2023; as datas dos pagamentos abrangem os exercícios financeiros de 2023 a 2026. A base fecha exatamente no total da planilha consolidada RELATORIO_DE_EXECUCAO_CURSOS_CORRIGIDOS (R$ 3.476.174,00): as 2.572 pessoas do CONSOLIDADO batem uma a uma e os totais por curso também. Quatorze lançamentos presentes nos relatórios SICAF (R$ 5.158,00) não são somados pela planilha; ficaram fora da base e estão documentados em `data/reconciliacao.ts`, junto do motivo e de como reincluí-los.
+O conjunto original tem **2.774 grupos**, **6.210 pagamentos** e valor total calculado de **R$ 3.481.332,00**. Os registros pertencem à Pactuação 2023; as datas dos pagamentos abrangem os exercícios financeiros de 2023 a 2026. A base fecha exatamente no total impresso nos seis relatórios SICAF (R$ 3.481.332,00), conforme definido pelo usuário. A planilha consolidada RELATORIO_DE_EXECUCAO_CURSOS_CORRIGIDOS soma R$ 5.158,00 a menos (R$ 3.476.174,00) porque não atribui 14 lançamentos; eles estão mantidos na base e listados em `data/reconciliacao.ts` com nota, credor, valor e motivo. As 2.572 pessoas do CONSOLIDADO batem uma a uma e os totais por curso também, exceto por esses 14 lançamentos.
 
 As camadas importadas durante a sessão permanecem somente na memória do navegador e não sobrevivem a uma atualização da página. A configuração inicial dos próximos anos pode ser incorporada em `data/pactuacoes.ts` quando os dados oficiais estiverem disponíveis.
 
@@ -29,7 +29,7 @@ A base de 2024 (`data/base2024.ts`) foi extraída dos três relatórios SICAF da
 ## Validações executadas
 
 - `npm run check` — passou, sem erros TypeScript.
-- `npm run verify:data` — passou: 2.773 grupos, 6.196 pagamentos, total R$ 3.476.174,00 (igual à planilha), 2.572 CPFs com valor, 2.773 identificadores de rota únicos e nenhuma inconsistência.
+- `npm run verify:data` — passou: 2.774 grupos, 6.210 pagamentos, total R$ 3.481.332,00 (igual aos relatórios SICAF), 2.572 CPFs com valor, 2.774 identificadores de rota únicos e nenhuma inconsistência.
 - `npm run build` — passou; exportação estática gerou sete rotas principais, incluindo `/beneficiario`, sem pré-gerar um perfil por beneficiário.
 
 ## Limites e privacidade

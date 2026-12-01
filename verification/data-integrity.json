@@ -4,31 +4,31 @@
     "2023": {
       "status": "passou",
       "anoPactuacao": 2023,
-      "grupos": 2773,
-      "pagamentos": 6196,
+      "grupos": 2774,
+      "pagamentos": 6210,
       "cpfsUnicosComValor": 2572,
-      "identificadoresDeRotaUnicos": 2773,
-      "notasDePagamentoUnicas": 6196,
-      "totalCalculado": 3476174,
-      "totalMetadados": 3476174,
-      "quantidadeMetadados": 6196,
+      "identificadoresDeRotaUnicos": 2774,
+      "notasDePagamentoUnicas": 6210,
+      "totalCalculado": 3481332,
+      "totalMetadados": 3481332,
+      "quantidadeMetadados": 6210,
       "paginas": 856,
       "porAnoPagamento": {
         "2023": {
-          "count": 399,
-          "total": 88610
+          "count": 402,
+          "total": 89094
         },
         "2024": {
-          "count": 2894,
-          "total": 1218776
+          "count": 2900,
+          "total": 1221082
         },
         "2025": {
-          "count": 2550,
-          "total": 1855674
+          "count": 2551,
+          "total": 1856994
         },
         "2026": {
-          "count": 353,
-          "total": 313114
+          "count": 357,
+          "total": 314162
         }
       },
       "cursosDistintos": 35,
@@ -73,31 +73,31 @@
     }
   },
   "anoPactuacao": 2023,
-  "grupos": 2773,
-  "pagamentos": 6196,
+  "grupos": 2774,
+  "pagamentos": 6210,
   "cpfsUnicosComValor": 2572,
-  "identificadoresDeRotaUnicos": 2773,
-  "notasDePagamentoUnicas": 6196,
-  "totalCalculado": 3476174,
-  "totalMetadados": 3476174,
-  "quantidadeMetadados": 6196,
+  "identificadoresDeRotaUnicos": 2774,
+  "notasDePagamentoUnicas": 6210,
+  "totalCalculado": 3481332,
+  "totalMetadados": 3481332,
+  "quantidadeMetadados": 6210,
   "paginas": 856,
   "porAnoPagamento": {
     "2023": {
-      "count": 399,
-      "total": 88610
+      "count": 402,
+      "total": 89094
     },
     "2024": {
-      "count": 2894,
-      "total": 1218776
+      "count": 2900,
+      "total": 1221082
     },
     "2025": {
-      "count": 2550,
-      "total": 1855674
+      "count": 2551,
+      "total": 1856994
     },
     "2026": {
-      "count": 353,
-      "total": 313114
+      "count": 357,
+      "total": 314162
     }
   },
   "cursosDistintos": 35,

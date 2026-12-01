@@ -1,7 +1,7 @@
 /**
- * Lançamentos extraídos dos relatórios SICAF que ficaram fora de data/base.ts para que o
- * total da Pactuação 2023 feche exatamente com a planilha consolidada de execução de cursos
- * (R$ 3.476.174,00). Eles existem nos relatórios e podem ser reincluídos se a planilha for corrigida.
+ * Lançamentos extraídos dos relatórios SICAF que ESTÃO em data/base.ts (total de R$ 3.481.332,00)
+ * mas que a planilha consolidada de execução de cursos não soma — ela fecha em R$ 3.476.174,00.
+ * Servem de trilha de auditoria para explicar a diferença de R$ 5.158,00 entre as duas fontes.
  */
 export interface LancamentoReconciliado {
   notaPagamento: string;

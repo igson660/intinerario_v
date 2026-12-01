@@ -2,7 +2,7 @@ Bolsa Clara — versão do pacote
 Gerado em: 01/12/2026
 
 Bases incluídas:
-- Pactuação 2023: data/base.ts        — 2.773 grupos, 6.196 pagamentos, R$ 3.476.174,00
+- Pactuação 2023: data/base.ts        — 2.774 grupos, 6.210 pagamentos, R$ 3.481.332,00
 - Pactuação 2024: data/base2024.ts    — 2.682 grupos, 4.657 pagamentos, R$ 2.363.882,00
 - Ligação das duas: data/pactuacoes.ts (2024: beneficiarios2024)
 

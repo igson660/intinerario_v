@@ -2,8 +2,8 @@
 
 - [ ] Confirmar que o servidor de desenvolvimento inicia e responde sem erros fatais.
 - [ ] Executar verificação TypeScript e build de produção isolado.
-- [ ] Confirmar a exportação estática da página inicial, dashboard, pesquisa, 404 e 2.773 perfis.
-- [ ] Conferir a integridade das bases: 2023 (2.773 grupos, 6.196 pagamentos, R$ 3.476.174,00) e 2024 (2.682 grupos, 4.657 pagamentos, R$ 2.363.882,00), ambas iguais às planilhas.
+- [ ] Confirmar a exportação estática da página inicial, dashboard, pesquisa, 404 e 2.774 perfis.
+- [ ] Conferir a integridade das bases: 2023 (2.774 grupos, 6.210 pagamentos, R$ 3.481.332,00, igual aos relatórios SICAF) e 2024 (2.682 grupos, 4.657 pagamentos, R$ 2.363.882,00, igual à planilha).
 - [ ] Validar navegação pela sidebar, cabeçalho, retorno à pesquisa e abertura de perfis.
 - [ ] Testar filtros globais por beneficiário, ano, curso, conta, despesa, fonte e faixa de valor.
 - [ ] Testar limpeza dos filtros e actualização coerente dos indicadores e gráficos.

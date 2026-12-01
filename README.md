@@ -16,8 +16,7 @@ Aplicação web interativa para análise de pagamentos de bolsas de assistência
 ## 🚀 Início Rápido
 
 ### Pré-requisitos
-
-- Node.js 18+
+- Node.js 18+ 
 - Yarn 1.22+
 
 ### Instalação
@@ -74,7 +73,7 @@ bolsa-estudantil-dashboard/
 │   ├── formatters.ts        # Formatadores (moeda, data)
 │   └── ...
 ├── data/                    # Bases organizadas por camada
-│   ├── base.ts              # 2.773 grupos da Pactuação 2023 (pagamentos dos exercícios 2023–2026)
+│   ├── base.ts              # 2.774 grupos da Pactuação 2023 (pagamentos dos exercícios 2023–2026)
 │   └── pactuacoes.ts        # Mapa dos conjuntos disponíveis por ano de pactuação
 ├── scripts/                 # Scripts utilitários
 │   └── verify-data.mjs      # Validação de integridade
@@ -96,7 +95,6 @@ Nenhuma variável de ambiente é necessária para a aplicação funcionar localm
 ### Customização
 
 **Cores e Tema** (`app/globals.css`):
-
 ```css
 :root {
   --primary: oklch(0.623 0.214 259.815);
@@ -106,13 +104,9 @@ Nenhuma variável de ambiente é necessária para a aplicação funcionar localm
 ```
 
 **Tipografia** (`app/layout.tsx`):
-
 ```tsx
 // Adicionar fontes Google Fonts no <head>
-<link
-  href="https://fonts.googleapis.com/css2?family=Fraunces:wght@400;700&display=swap"
-  rel="stylesheet"
-/>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@400;700&display=swap" rel="stylesheet" />
 ```
 
 ## 📊 Dados
@@ -120,10 +114,9 @@ Nenhuma variável de ambiente é necessária para a aplicação funcionar localm
 O dashboard separa **ano da Pactuação** de **ano de pagamento**. Todos os dados que já existiam foram associados à **Pactuação 2023**; eles incluem pagamentos nos exercícios financeiros de 2023 a 2026. As Pactuações 2024, 2025 e 2026 estão criadas, mas começam sem dados.
 
 A base atual contém os **Relatórios SICAF do Itinerário Formativo 2023** com:
-
-- **2.773 grupos beneficiário/processo**
-- **6.196 pagamentos**
-- **Total**: R$ 3.476.174,00
+- **2.774 grupos beneficiário/processo**
+- **6.210 pagamentos**
+- **Total**: R$ 3.481.332,00
 - **Período**: 23/12/2023 a 26/06/2026
 - **856 páginas de origem**: relatórios por ano de pagamento, não por ano de Pactuação
 
@@ -138,7 +131,7 @@ A Pactuação 2024 também está carregada, a partir dos três relatórios SICAF
 - **24 cursos** (+ “Curso não identificado”)
 - R$ 2.002.976,00 pagos a credores ligados a alunos da oferta e R$ 360.906,00 a credores de outras pactuações/turmas, mantidos para preservar o total do relatório
 
-> A base fecha exatamente no total da planilha consolidada de execução de cursos (R$ 3.476.174,00). Quatorze lançamentos que existem nos relatórios SICAF não entram na soma da planilha (R$ 5.158,00); eles ficam listados em `data/reconciliacao.ts` e podem ser reincluídos se a planilha for corrigida.
+> A base fecha exatamente no total impresso nos seis relatórios SICAF (R$ 3.481.332,00), com todos os 6.210 lançamentos. A planilha consolidada de execução de cursos soma R$ 5.158,00 a menos porque não atribui 14 lançamentos (notas sem estudante/processo vinculado); eles estão listados em `data/reconciliacao.ts` para trilha de auditoria.
 
 O seletor **Pactuação** na barra superior troca o conjunto de dados inteiro. O filtro **Ano de pagamento** dentro do dashboard filtra as datas dos pagamentos da pactuação ativa; não muda nem infere o ano da pactuação. Por exemplo, pagamentos de 2025 podem pertencer à Pactuação 2023.
 
@@ -150,36 +143,33 @@ yarn verify:data
 ```
 
 Resultado esperado:
-
 ```json
 {
   "status": "passou",
   "anoPactuacao": 2023,
-  "grupos": 2773,
-  "pagamentos": 6196,
+  "grupos": 2774,
+  "pagamentos": 6210,
   "cpfsUnicosComValor": 2572,
   "identificadoresDeRotaUnicos": 2773,
-  "notasDePagamentoUnicas": 6196,
-  "totalCalculado": 3476174,
-  "totalMetadados": 3476174,
-  "quantidadeMetadados": 6196,
+  "notasDePagamentoUnicas": 6210,
+  "totalCalculado": 3481332,
+  "totalMetadados": 3481332,
+  "quantidadeMetadados": 6210,
   "paginas": 856
 }
-```
+`````
 
 ## 🎨 Design
 
 **Filosofia**: Atlas Cívico — estética editorial-institucional inspirada em cartografia e relatórios financeiros.
 
 **Paleta**:
-
 - Verde-seringueira (primária)
 - Azul-tinta (tipografia)
 - Marfim (fundo)
 - Cinza mineral (acentos)
 
 **Tipografia**:
-
 - Display: Fraunces (serif editorial)
 - Corpo: Inter (sans-serif legível)
 - Monospace: IBM Plex Mono (dados numéricos)
@@ -187,25 +177,21 @@ Resultado esperado:
 ## 🔍 Funcionalidades Principais
 
 ### 1. Dashboard
-
 - Indicadores: Total, Quantidade, Média, Máximo, Mínimo
 - Gráficos: Distribuição por curso, timeline mensal, top cursos, etc.
 - Atualização em tempo real conforme filtros
 
 ### 2. Pesquisa
-
 - Paginação: 10 beneficiários por página
 - Filtros: Nome, CPF, curso, valor
 - Acesso directo aos perfis individuais
 
 ### 3. Perfis
-
 - Histórico completo de pagamentos
 - Dados do beneficiário (CPF, curso, processo SEI)
 - Navegação entre perfis
 
 ### 4. Importação
-
 - Suporte a texto SICAF
 - Parsing local (sem envio de dados)
 - Validação e feedback de erros
@@ -224,11 +210,9 @@ Resultado esperado:
 ## 🚢 Deploy
 
 ### Opção 1: Manus WebDev (Recomendado)
-
 A aplicação é automaticamente publicada a cada checkpoint.
 
 ### Opção 2: Vercel
-
 ```bash
 # Instalar Vercel CLI
 npm i -g vercel
@@ -238,7 +222,6 @@ vercel
 ```
 
 ### Opção 3: Hospedagem Estática
-
 ```bash
 # Gerar ficheiros estáticos
 yarn build

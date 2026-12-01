@@ -1,16 +1,109 @@
-# Validação das bases — 01/12/2026 14:51
-
-## node scripts/verify-data.mjs
 {
   "status": "passou",
+  "pactuacoes": {
+    "2023": {
+      "status": "passou",
+      "anoPactuacao": 2023,
+      "grupos": 2774,
+      "pagamentos": 6210,
+      "cpfsUnicosComValor": 2572,
+      "identificadoresDeRotaUnicos": 2774,
+      "notasDePagamentoUnicas": 6210,
+      "totalCalculado": 3481332,
+      "totalMetadados": 3481332,
+      "quantidadeMetadados": 6210,
+      "paginas": 856,
+      "porAnoPagamento": {
+        "2023": {
+          "count": 402,
+          "total": 89094
+        },
+        "2024": {
+          "count": 2900,
+          "total": 1221082
+        },
+        "2025": {
+          "count": 2551,
+          "total": 1856994
+        },
+        "2026": {
+          "count": 357,
+          "total": 314162
+        }
+      },
+      "cursosDistintos": 35,
+      "identidadesIncompletas": 0,
+      "menorPagamento": 6,
+      "maiorPagamento": 2898,
+      "issues": [],
+      "warnings": []
+    },
+    "2024": {
+      "status": "passou",
+      "anoPactuacao": 2024,
+      "grupos": 2682,
+      "pagamentos": 4657,
+      "cpfsUnicosComValor": 1880,
+      "identificadoresDeRotaUnicos": 2682,
+      "notasDePagamentoUnicas": 4657,
+      "totalCalculado": 2363882,
+      "totalMetadados": 2363882,
+      "quantidadeMetadados": 4657,
+      "paginas": 813,
+      "porAnoPagamento": {
+        "2024": {
+          "count": 989,
+          "total": 183252
+        },
+        "2025": {
+          "count": 1767,
+          "total": 650822
+        },
+        "2026": {
+          "count": 1901,
+          "total": 1529808
+        }
+      },
+      "cursosDistintos": 25,
+      "identidadesIncompletas": 0,
+      "menorPagamento": 4,
+      "maiorPagamento": 3030,
+      "issues": [],
+      "warnings": []
+    }
+  },
   "anoPactuacao": 2023,
-  "grupos": 2773,
-  "pagamentos": 6196,
-  "totalCalculado": 3476174,
-  "paginas": 856
+  "grupos": 2774,
+  "pagamentos": 6210,
+  "cpfsUnicosComValor": 2572,
+  "identificadoresDeRotaUnicos": 2774,
+  "notasDePagamentoUnicas": 6210,
+  "totalCalculado": 3481332,
+  "totalMetadados": 3481332,
+  "quantidadeMetadados": 6210,
+  "paginas": 856,
+  "porAnoPagamento": {
+    "2023": {
+      "count": 402,
+      "total": 89094
+    },
+    "2024": {
+      "count": 2900,
+      "total": 1221082
+    },
+    "2025": {
+      "count": 2551,
+      "total": 1856994
+    },
+    "2026": {
+      "count": 357,
+      "total": 314162
+    }
+  },
+  "cursosDistintos": 35,
+  "identidadesIncompletas": 0,
+  "menorPagamento": 6,
+  "maiorPagamento": 2898,
+  "issues": [],
+  "warnings": []
 }
-2023 passou 2773 6196 3476174
-2024 passou 2682 4657 2363882
-
-## npx tsc --noEmit
-exit=0
