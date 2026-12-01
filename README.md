@@ -73,7 +73,7 @@ bolsa-estudantil-dashboard/
 │   ├── formatters.ts        # Formatadores (moeda, data)
 │   └── ...
 ├── data/                    # Bases organizadas por camada
-│   ├── base.ts              # 3.826 grupos da Pactuação 2023 (pagamentos dos exercícios 2023–2026)
+│   ├── base.ts              # 2.773 grupos da Pactuação 2023 (pagamentos dos exercícios 2023–2026)
 │   └── pactuacoes.ts        # Mapa dos conjuntos disponíveis por ano de pactuação
 ├── scripts/                 # Scripts utilitários
 │   └── verify-data.mjs      # Validação de integridade
@@ -114,11 +114,13 @@ Nenhuma variável de ambiente é necessária para a aplicação funcionar localm
 O dashboard separa **ano da Pactuação** de **ano de pagamento**. Todos os dados que já existiam foram associados à **Pactuação 2023**; eles incluem pagamentos nos exercícios financeiros de 2023 a 2026. As Pactuações 2024, 2025 e 2026 estão criadas, mas começam sem dados.
 
 A base atual contém os **Relatórios SICAF do Itinerário Formativo 2023** com:
-- **3.826 grupos beneficiário/processo**
-- **6.203 pagamentos**
-- **Total**: R$ 3.479.800,00
-- **Período**: 26/12/2023 a 20/07/2026
-- **1.133 páginas de origem**: relatórios por ano de pagamento, não por ano de Pactuação
+- **2.773 grupos beneficiário/processo**
+- **6.196 pagamentos**
+- **Total**: R$ 3.476.174,00
+- **Período**: 23/12/2023 a 26/06/2026
+- **856 páginas de origem**: relatórios por ano de pagamento, não por ano de Pactuação
+
+> A base fecha exatamente no total da planilha consolidada de execução de cursos (R$ 3.476.174,00). Quatorze lançamentos que existem nos relatórios SICAF não entram na soma da planilha (R$ 5.158,00); eles ficam listados em `data/reconciliacao.ts` e podem ser reincluídos se a planilha for corrigida.
 
 O seletor **Pactuação** na barra superior troca o conjunto de dados inteiro. O filtro **Ano de pagamento** dentro do dashboard filtra as datas dos pagamentos da pactuação ativa; não muda nem infere o ano da pactuação. Por exemplo, pagamentos de 2025 podem pertencer à Pactuação 2023.
 
@@ -133,14 +135,18 @@ Resultado esperado:
 ```json
 {
   "status": "passou",
-  "grupos": 3826,
-  "pagamentos": 6203,
-  "identificadoresDeRotaUnicos": 3826,
-  "notasDePagamentoUnicas": 6203,
-  "totalCalculado": 3479800,
-  "issues": []
+  "anoPactuacao": 2023,
+  "grupos": 2773,
+  "pagamentos": 6196,
+  "cpfsUnicosComValor": 2572,
+  "identificadoresDeRotaUnicos": 2773,
+  "notasDePagamentoUnicas": 6196,
+  "totalCalculado": 3476174,
+  "totalMetadados": 3476174,
+  "quantidadeMetadados": 6196,
+  "paginas": 856
 }
-```
+`````
 
 ## 🎨 Design
 
@@ -234,5 +240,5 @@ Para questões ou sugestões, contacte o desenvolvedor.
 ---
 
 **Versão**: 1.0.0  
-**Data de Geração**: 20/07/2026  
-**Fonte de Dados**: SICAF — Relação de Pagamentos por Credor e Data de Baixa (1.133 páginas; Pactuação 2023, pagamentos nos exercícios 2023–2026)
+**Data de Geração**: 01/12/2026  
+**Fonte de Dados**: SICAF — Relação de Pagamentos por Credor e Data de Emissão (856 páginas; Pactuação 2023, pagamentos nos exercícios 2023–2026)

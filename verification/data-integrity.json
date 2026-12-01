@@ -1,42 +1,37 @@
 {
   "status": "passou",
   "anoPactuacao": 2023,
-  "grupos": 3826,
-  "pagamentos": 6203,
+  "grupos": 2773,
+  "pagamentos": 6196,
   "cpfsUnicosComValor": 2572,
-  "identificadoresDeRotaUnicos": 3826,
-  "notasDePagamentoUnicas": 6203,
-  "totalCalculado": 3479800,
-  "totalMetadados": 3479800,
-  "quantidadeMetadados": 6203,
-  "paginas": 1133,
+  "identificadoresDeRotaUnicos": 2773,
+  "notasDePagamentoUnicas": 6196,
+  "totalCalculado": 3476174,
+  "totalMetadados": 3476174,
+  "quantidadeMetadados": 6196,
+  "paginas": 856,
   "porAnoPagamento": {
     "2023": {
       "count": 399,
       "total": 88610
     },
     "2024": {
-      "count": 2900,
-      "total": 1221082
+      "count": 2894,
+      "total": 1218776
     },
     "2025": {
-      "count": 2551,
-      "total": 1856994
+      "count": 2550,
+      "total": 1855674
     },
     "2026": {
       "count": 353,
       "total": 313114
     }
   },
-  "cursosDistintos": 321,
-  "identidadesIncompletas": 4,
+  "cursosDistintos": 35,
+  "identidadesIncompletas": 0,
   "menorPagamento": 6,
   "maiorPagamento": 2898,
   "issues": [],
-  "warnings": [
-    "Grupo 3823 possui campos de identidade incompletos.",
-    "Grupo 3824 possui campos de identidade incompletos.",
-    "Grupo 3825 possui campos de identidade incompletos.",
-    "Grupo 3826 possui campos de identidade incompletos."
-  ]
+  "warnings": []
 }

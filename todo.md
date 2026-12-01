@@ -2,8 +2,8 @@
 
 - [ ] Confirmar que o servidor de desenvolvimento inicia e responde sem erros fatais.
 - [ ] Executar verificação TypeScript e build de produção isolado.
-- [ ] Confirmar a exportação estática da página inicial, dashboard, pesquisa, 404 e 3.826 perfis.
-- [ ] Conferir a integridade da base: 3.826 grupos, 6.203 pagamentos e R$ 3.479.800,00.
+- [ ] Confirmar a exportação estática da página inicial, dashboard, pesquisa, 404 e 2.773 perfis.
+- [ ] Conferir a integridade da base: 2.773 grupos, 6.196 pagamentos e R$ 3.476.174,00 (igual ao CONSOLIDADO da planilha).
 - [ ] Validar navegação pela sidebar, cabeçalho, retorno à pesquisa e abertura de perfis.
 - [ ] Testar filtros globais por beneficiário, ano, curso, conta, despesa, fonte e faixa de valor.
 - [ ] Testar limpeza dos filtros e actualização coerente dos indicadores e gráficos.

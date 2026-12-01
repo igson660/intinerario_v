@@ -18,14 +18,14 @@ Também havia problemas de semântica e navegação: grupos com vários pagament
 
 ## Modelo de dados atual
 
-O conjunto original tem **3.826 grupos**, **6.203 pagamentos** e valor total calculado de **R$ 3.479.800,00**. Os registros pertencem à Pactuação 2023; as datas dos pagamentos abrangem os exercícios financeiros de 2023 a 2026. A verificação encontrou quatro grupos com campos de identidade incompletos, mantidos separados em vez de presumidos como uma mesma pessoa.
+O conjunto original tem **2.773 grupos**, **6.196 pagamentos** e valor total calculado de **R$ 3.476.174,00**. Os registros pertencem à Pactuação 2023; as datas dos pagamentos abrangem os exercícios financeiros de 2023 a 2026. A base fecha exatamente no total da planilha consolidada RELATORIO_DE_EXECUCAO_CURSOS_CORRIGIDOS (R$ 3.476.174,00): as 2.572 pessoas do CONSOLIDADO batem uma a uma e os totais por curso também. Quatorze lançamentos presentes nos relatórios SICAF (R$ 5.158,00) não são somados pela planilha; ficaram fora da base e estão documentados em `data/reconciliacao.ts`, junto do motivo e de como reincluí-los.
 
 As camadas importadas durante a sessão permanecem somente na memória do navegador e não sobrevivem a uma atualização da página. A configuração inicial dos próximos anos pode ser incorporada em `data/pactuacoes.ts` quando os dados oficiais estiverem disponíveis.
 
 ## Validações executadas
 
 - `npm run check` — passou, sem erros TypeScript.
-- `npm run verify:data` — passou: 3.826 grupos, 6.203 pagamentos, total conciliado, 3.826 aliases únicos e nenhuma inconsistência; quatro avisos de identidade incompleta.
+- `npm run verify:data` — passou: 2.773 grupos, 6.196 pagamentos, total R$ 3.476.174,00 (igual à planilha), 2.572 CPFs com valor, 2.773 identificadores de rota únicos e nenhuma inconsistência.
 - `npm run build` — passou; exportação estática gerou sete rotas principais, incluindo `/beneficiario`, sem pré-gerar um perfil por beneficiário.
 
 ## Limites e privacidade

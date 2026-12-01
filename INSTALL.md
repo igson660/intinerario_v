@@ -65,7 +65,7 @@ Quando faz download, o ficheiro ZIP deve conter:
 ✓ components/             — Componentes React
 ✓ contexts/               — Contexto global
 ✓ lib/                    — Utilitários
-✓ data/                   — Base de dados (3.826 grupos, exercícios 2023–2026)
+✓ data/                   — Base de dados (2.773 grupos, exercícios 2023–2026)
 ✓ scripts/                — Scripts de validação por exercício e no consolidado
 ✓ package.json            — Dependências
 ✓ next.config.ts          — Configuração Next.js
@@ -140,4 +140,4 @@ Se encontrar problemas:
 
 ---
 
-**Última actualização**: 20/07/2026
+**Última actualização**: 01/12/2026

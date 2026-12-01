@@ -86,17 +86,17 @@ function recordSlug(record) {
 }
 
 if (metadata.anoPactuacao !== 2023) issues.push("A base inicial deve estar vinculada à Pactuação 2023.");
-if (records.length !== 3826) issues.push(`Esperados 3826 grupos; encontrados ${records.length}.`);
-if (payments.length !== 6203) issues.push(`Esperados 6203 pagamentos; encontrados ${payments.length}.`);
-if (Math.abs(calculatedTotal - 3479800) > 0.001) issues.push(`Total esperado 3479800; encontrado ${calculatedTotal}.`);
+if (records.length !== 2773) issues.push(`Esperados 2914 grupos; encontrados ${records.length}.`);
+if (payments.length !== 6196) issues.push(`Esperados 6210 pagamentos; encontrados ${payments.length}.`);
+if (Math.abs(calculatedTotal - 3476174) > 0.001) issues.push(`Total esperado 3476174; encontrado ${calculatedTotal}.`);
 if (metadata.quantidadeRelatorio !== payments.length) issues.push("Quantidade calculada diverge dos metadados.");
 if (Math.abs(metadata.totalRelatorio - calculatedTotal) > 0.001) issues.push("Total calculado diverge dos metadados.");
-if (metadata.paginas !== 1133) issues.push(`Esperadas 1133 páginas; encontradas ${metadata.paginas}.`);
+if (metadata.paginas !== 856) issues.push(`Esperadas 856 páginas; encontradas ${metadata.paginas}.`);
 
 const expectedByPaymentYear = {
   2023: { count: 399, total: 88610 },
-  2024: { count: 2900, total: 1221082 },
-  2025: { count: 2551, total: 1856994 },
+  2024: { count: 2894, total: 1218776 },
+  2025: { count: 2550, total: 1855674 },
   2026: { count: 353, total: 313114 },
 };
 const byPaymentYear = {};
