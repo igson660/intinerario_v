@@ -22,6 +22,10 @@ O conjunto original tem **2.773 grupos**, **6.196 pagamentos** e valor total cal
 
 As camadas importadas durante a sessão permanecem somente na memória do navegador e não sobrevivem a uma atualização da página. A configuração inicial dos próximos anos pode ser incorporada em `data/pactuacoes.ts` quando os dados oficiais estiverem disponíveis.
 
+## Pactuação 2024
+
+A base de 2024 (`data/base2024.ts`) foi extraída dos três relatórios SICAF da Oferta 2024 (813 páginas) e conferida contra a aba PAGAMENTOS SICAF da planilha: 4.657 notas, R$ 2.363.882,00, valor idêntico em todas. Ela tem 2.682 grupos, 1.880 CPFs e 24 cursos (+ “Curso não identificado”). O aplicativo agora guarda a pactuação escolhida ao navegar entre páginas e gera os perfis das duas bases.
+
 ## Validações executadas
 
 - `npm run check` — passou, sem erros TypeScript.

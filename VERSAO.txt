@@ -1,0 +1,18 @@
+Bolsa Clara — versão do pacote
+Gerado em: 01/12/2026
+
+Bases incluídas:
+- Pactuação 2023: data/base.ts        — 2.773 grupos, 6.196 pagamentos, R$ 3.476.174,00
+- Pactuação 2024: data/base2024.ts    — 2.682 grupos, 4.657 pagamentos, R$ 2.363.882,00
+- Ligação das duas: data/pactuacoes.ts (2024: beneficiarios2024)
+
+Como conferir se este é o pacote certo:
+  node scripts/verify-data.mjs
+A saída deve conter "pactuacoes" com 2023 E 2024. Se aparecer só 2023, é o pacote antigo.
+
+Como rodar:
+  npm install
+  npm run dev        -> http://localhost:3000 (seletor "Pactuação" no topo: 2024 — com dados)
+
+Se você usa o build estático (npm run build + npm start), apague antes as pastas out/ e .next/
+que possam ter sobrado de uma versão anterior.

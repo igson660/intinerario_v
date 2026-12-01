@@ -7,7 +7,7 @@ import { InfoCard } from "@/components/InfoCard";
 import { KpiCard } from "@/components/KpiCard";
 import { PactuacaoEmptyState } from "@/components/PactuacaoEmptyState";
 import { useData } from "@/contexts/DataContext";
-import { baseMetadata } from "@/data/base";
+import { metadadosPorPactuacao } from "@/data/pactuacoes";
 import { formatCurrency, formatNumber } from "@/lib/formatters";
 import {
   BadgeCheck,
@@ -34,7 +34,8 @@ export default function DashboardPage() {
   if (!records.length) return <PactuacaoEmptyState />;
 
   const isFiltered = filteredRecords.length !== records.length;
-  const totalMatches = isOfficialBase && Math.abs(stats.totalRecursos - baseMetadata.totalRelatorio) < 0.001 && !isFiltered;
+  const metadata = metadadosPorPactuacao[selectedPactuacao];
+  const totalMatches = Boolean(metadata) && isOfficialBase && Math.abs(stats.totalRecursos - (metadata?.totalRelatorio ?? 0)) < 0.001 && !isFiltered;
   const yearLabel = filters.anoPagamento === "todos"
     ? stats.anosPagamento.length ? `Anos de pagamento ${stats.anosPagamento.join(", ")}` : "Sem pagamentos nesta vista"
     : `Pagamento em ${filters.anoPagamento}`;
@@ -220,19 +221,19 @@ export default function DashboardPage() {
                 Do relatório extenso a uma leitura verificável.
               </h2>
               <p className="mt-4 max-w-md text-sm leading-7 text-ink/58">
-                Esta vista contém somente a Pactuação {selectedPactuacao}. O filtro por ano de pagamento analisa os exercícios financeiros sem alterar a pactuação; o conjunto original está associado à Pactuação 2023.
+                Esta vista contém somente a Pactuação {selectedPactuacao}. O filtro por ano de pagamento analisa os exercícios financeiros sem alterar a pactuação; o conjunto original está associado à Pactuação {selectedPactuacao}.
               </p>
             </div>
             <div className="mt-8 grid max-w-md grid-cols-2 gap-3">
               <div className="rounded-xl border border-line bg-paper/85 p-4 backdrop-blur-sm">
                 <BookOpenCheck className="h-5 w-5 text-rubber" />
                 <p className="mt-3 font-mono text-[9px] uppercase tracking-[0.12em] text-ink/45">Páginas de origem</p>
-                <p className="metric-number mt-1 text-2xl font-bold text-ink">{isOfficialBase ? baseMetadata.paginas : "—"}</p>
+                <p className="metric-number mt-1 text-2xl font-bold text-ink">{isOfficialBase && metadata ? metadata.paginas : "—"}</p>
               </div>
               <div className="rounded-xl border border-line bg-paper/85 p-4 backdrop-blur-sm">
                 <FileCheck2 className="h-5 w-5 text-clay" />
                 <p className="mt-3 font-mono text-[9px] uppercase tracking-[0.12em] text-ink/45">Data de geração</p>
-                <p className="metric-number mt-1 text-2xl font-bold text-ink">{isOfficialBase ? baseMetadata.dataGeracao.replaceAll("/", ".") : "Importada"}</p>
+                <p className="metric-number mt-1 text-2xl font-bold text-ink">{isOfficialBase ? metadata ? metadata.dataGeracao.replaceAll("/", ".") : "—" : "Importada"}</p>
               </div>
             </div>
           </div>

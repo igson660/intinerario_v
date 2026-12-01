@@ -3,16 +3,21 @@
 import { BeneficiaryDetail } from "@/components/BeneficiaryDetail";
 import { useData } from "@/contexts/DataContext";
 import { parsePactuacaoAno } from "@/lib/pactuacoes";
+import type { PactuacaoAno } from "@/lib/types";
 import { useEffect, useState } from "react";
 
 export default function BeneficiaryLookupPage() {
   const { setSelectedPactuacao } = useData();
   const [slug, setSlug] = useState<string | null>(null);
+  const [ano, setAno] = useState<PactuacaoAno>(2023);
 
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
     const pactuacao = parsePactuacaoAno(params.get("pactuacao"));
-    if (pactuacao) setSelectedPactuacao(pactuacao);
+    if (pactuacao) {
+      setSelectedPactuacao(pactuacao);
+      setAno(pactuacao);
+    }
     setSlug(params.get("id") ?? "");
   }, [setSelectedPactuacao]);
 
@@ -24,5 +29,5 @@ export default function BeneficiaryLookupPage() {
     );
   }
 
-  return <BeneficiaryDetail slug={slug} />;
+  return <BeneficiaryDetail slug={slug} ano={ano} />;
 }

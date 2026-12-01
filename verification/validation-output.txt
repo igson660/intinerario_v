@@ -1,4 +1,4 @@
-# Validação da base — 01/12/2026 14:25
+# Validação das bases — 01/12/2026 14:51
 
 ## node scripts/verify-data.mjs
 {
@@ -6,38 +6,11 @@
   "anoPactuacao": 2023,
   "grupos": 2773,
   "pagamentos": 6196,
-  "cpfsUnicosComValor": 2572,
-  "identificadoresDeRotaUnicos": 2773,
-  "notasDePagamentoUnicas": 6196,
   "totalCalculado": 3476174,
-  "totalMetadados": 3476174,
-  "quantidadeMetadados": 6196,
-  "paginas": 856,
-  "porAnoPagamento": {
-    "2023": {
-      "count": 399,
-      "total": 88610
-    },
-    "2024": {
-      "count": 2894,
-      "total": 1218776
-    },
-    "2025": {
-      "count": 2550,
-      "total": 1855674
-    },
-    "2026": {
-      "count": 353,
-      "total": 313114
-    }
-  },
-  "cursosDistintos": 35,
-  "identidadesIncompletas": 0,
-  "menorPagamento": 6,
-  "maiorPagamento": 2898,
-  "issues": [],
-  "warnings": []
+  "paginas": 856
 }
+2023 passou 2773 6196 3476174
+2024 passou 2682 4657 2363882
 
 ## npx tsc --noEmit
 exit=0

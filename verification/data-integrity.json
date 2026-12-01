@@ -1,5 +1,77 @@
 {
   "status": "passou",
+  "pactuacoes": {
+    "2023": {
+      "status": "passou",
+      "anoPactuacao": 2023,
+      "grupos": 2773,
+      "pagamentos": 6196,
+      "cpfsUnicosComValor": 2572,
+      "identificadoresDeRotaUnicos": 2773,
+      "notasDePagamentoUnicas": 6196,
+      "totalCalculado": 3476174,
+      "totalMetadados": 3476174,
+      "quantidadeMetadados": 6196,
+      "paginas": 856,
+      "porAnoPagamento": {
+        "2023": {
+          "count": 399,
+          "total": 88610
+        },
+        "2024": {
+          "count": 2894,
+          "total": 1218776
+        },
+        "2025": {
+          "count": 2550,
+          "total": 1855674
+        },
+        "2026": {
+          "count": 353,
+          "total": 313114
+        }
+      },
+      "cursosDistintos": 35,
+      "identidadesIncompletas": 0,
+      "menorPagamento": 6,
+      "maiorPagamento": 2898,
+      "issues": [],
+      "warnings": []
+    },
+    "2024": {
+      "status": "passou",
+      "anoPactuacao": 2024,
+      "grupos": 2682,
+      "pagamentos": 4657,
+      "cpfsUnicosComValor": 1880,
+      "identificadoresDeRotaUnicos": 2682,
+      "notasDePagamentoUnicas": 4657,
+      "totalCalculado": 2363882,
+      "totalMetadados": 2363882,
+      "quantidadeMetadados": 4657,
+      "paginas": 813,
+      "porAnoPagamento": {
+        "2024": {
+          "count": 989,
+          "total": 183252
+        },
+        "2025": {
+          "count": 1767,
+          "total": 650822
+        },
+        "2026": {
+          "count": 1901,
+          "total": 1529808
+        }
+      },
+      "cursosDistintos": 25,
+      "identidadesIncompletas": 0,
+      "menorPagamento": 4,
+      "maiorPagamento": 3030,
+      "issues": [],
+      "warnings": []
+    }
+  },
   "anoPactuacao": 2023,
   "grupos": 2773,
   "pagamentos": 6196,

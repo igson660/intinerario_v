@@ -5,6 +5,7 @@ import { useData } from "@/contexts/DataContext";
 import { formatCpf, formatCurrency, formatNumber } from "@/lib/formatters";
 import { findRecordBySlug } from "@/lib/recordIdentity";
 import type { Pagamento } from "@/lib/types";
+import type { PactuacaoAno } from "@/lib/types";
 import {
   ArrowLeft,
   BadgeCheck,
@@ -19,11 +20,15 @@ import {
   WalletCards,
 } from "lucide-react";
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
-export function BeneficiaryDetail({ slug }: { slug: string }) {
-  const { records, selectedPactuacao } = useData();
-  const beneficiary = findRecordBySlug(records, slug);
+export function BeneficiaryDetail({ slug, ano }: { slug: string; ano: PactuacaoAno }) {
+  const { datasets, selectedPactuacao, setSelectedPactuacao } = useData();
+  const beneficiary = findRecordBySlug(datasets[ano] ?? [], slug);
+
+  useEffect(() => {
+    if (selectedPactuacao !== ano) setSelectedPactuacao(ano);
+  }, [ano, selectedPactuacao, setSelectedPactuacao]);
 
   if (!beneficiary) {
     return (
@@ -64,7 +69,7 @@ export function BeneficiaryDetail({ slug }: { slug: string }) {
             <div className="flex flex-wrap items-center gap-2">
               <span className="flex items-center gap-2 rounded-full bg-rubber/10 px-3 py-1.5 font-mono text-[9px] font-semibold uppercase tracking-[0.12em] text-rubber">
                 <BadgeCheck className="h-3.5 w-3.5" />
-                Pactuação {selectedPactuacao}
+                Pactuação {ano}
               </span>
               <span className="rounded-full bg-ink/6 px-3 py-1.5 font-mono text-[9px] font-semibold uppercase tracking-[0.1em] text-ink/55">
                 {formatNumber(beneficiary.quantidadePagamentos)} {beneficiary.quantidadePagamentos === 1 ? "pagamento" : "pagamentos"}

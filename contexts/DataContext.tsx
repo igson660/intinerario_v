@@ -1,6 +1,7 @@
 "use client";
 
 import { baseMetadata } from "@/data/base";
+import { baseMetadata2024 } from "@/data/base2024";
 import { dadosIniciaisPorPactuacao } from "@/data/pactuacoes";
 import { applyFilters, buildFilterOptions, defaultFilters } from "@/lib/filters";
 import { parseRawReport } from "@/lib/parser";
@@ -15,6 +16,7 @@ import {
   createContext,
   useCallback,
   useContext,
+  useEffect,
   useMemo,
   useState,
   type ReactNode,
@@ -26,6 +28,7 @@ type OfficialByPactuacao = Record<PactuacaoAno, boolean>;
 
 interface DataContextValue {
   records: Beneficiario[];
+  datasets: DatasetsByPactuacao;
   filteredRecords: Beneficiario[];
   filters: FilterState;
   options: ReturnType<typeof buildFilterOptions>;
@@ -50,14 +53,14 @@ function createInitialDatasets(): DatasetsByPactuacao {
 function createInitialSources(): SourcesByPactuacao {
   return {
     2023: baseMetadata.fonte,
-    2024: "",
+    2024: baseMetadata2024.fonte,
     2025: "",
     2026: "",
   };
 }
 
 function createInitialOfficialFlags(): OfficialByPactuacao {
-  return { 2023: true, 2024: false, 2025: false, 2026: false };
+  return { 2023: true, 2024: true, 2025: false, 2026: false };
 }
 
 export function DataProvider({ children }: { children: ReactNode }) {
@@ -84,6 +87,23 @@ export function DataProvider({ children }: { children: ReactNode }) {
   const choosePactuacao = useCallback((year: PactuacaoAno) => {
     setSelectedPactuacaoState(year);
     setFilters(defaultFilters);
+    try {
+      window.localStorage.setItem("bolsa-clara:pactuacao", String(year));
+    } catch {
+      // armazenamento indisponível: a escolha vale só para a página atual
+    }
+  }, []);
+
+  // Mantém a pactuação escolhida ao navegar entre dashboard, pesquisa e perfis.
+  useEffect(() => {
+    try {
+      const saved = Number(window.localStorage.getItem("bolsa-clara:pactuacao"));
+      if (PACTUACAO_ANOS.includes(saved as PactuacaoAno)) {
+        setSelectedPactuacaoState(saved as PactuacaoAno);
+      }
+    } catch {
+      // sem armazenamento local, permanece na Pactuação 2023
+    }
   }, []);
 
   const clearFilters = useCallback(() => setFilters(defaultFilters), []);
@@ -114,6 +134,7 @@ export function DataProvider({ children }: { children: ReactNode }) {
   const value = useMemo(
     () => ({
       records,
+      datasets,
       filteredRecords,
       filters,
       options,
@@ -130,6 +151,7 @@ export function DataProvider({ children }: { children: ReactNode }) {
     }),
     [
       records,
+      datasets,
       filteredRecords,
       filters,
       options,
