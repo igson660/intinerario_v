@@ -62,7 +62,7 @@ export function Sidebar({
         <div className="flex h-20 items-center gap-3 border-b border-white/10 px-5">
           <div className="grid h-11 w-11 shrink-0 place-items-center overflow-hidden rounded-xl bg-white/95 shadow-sm">
             <img
-              src="/manus-storage/bolsa-clara-logo-v2_3f7cd8ad.png"
+              src="/bolsa-logo.svg"
               alt="Símbolo Bolsa"
               className="h-9 w-9 object-contain"
             />

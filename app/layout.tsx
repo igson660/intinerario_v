@@ -13,7 +13,7 @@ export const metadata: Metadata = {
   description:
     "Consulta e análise dos pagamentos de assistência estudantil dos relatórios SICAF de 2023 a 2026.",
   icons: {
-    icon: "/manus-storage/bolsa-clara-logo-v2_3f7cd8ad.png",
+    icon: "/bolsa-logo.svg",
   },
 };
 

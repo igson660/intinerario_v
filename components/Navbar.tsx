@@ -2,7 +2,7 @@
 
 import { useData } from "@/contexts/DataContext";
 import { PACTUACAO_ANOS, type PactuacaoAno } from "@/lib/types";
-import { FileUp, Layers3, Menu, Search } from "lucide-react";
+import { FileUp, Menu, Search } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
@@ -15,7 +15,8 @@ interface NavbarProps {
 function pageContext(pathname: string) {
   if (pathname.startsWith("/pesquisa")) return ["Consulta", "Pesquisa de beneficiários"];
   if (pathname.startsWith("/beneficiario")) return ["Consulta", "Perfil do beneficiário"];
-  return ["Análise", "Visão geral"];
+  if (pathname === "/" || pathname.startsWith("/dashboard")) return ["Análise", "Visão geral"];
+  return ["Sistema", "Página não encontrada"];
 }
 
 export function Navbar({ mobileMenuOpen, onOpenMenu, onOpenImport }: NavbarProps) {
@@ -23,6 +24,7 @@ export function Navbar({ mobileMenuOpen, onOpenMenu, onOpenImport }: NavbarProps
   const [section, page] = pageContext(pathname);
   const {
     sourceLabel,
+    sourceShortLabel,
     records,
     selectedPactuacao,
     setSelectedPactuacao,
@@ -51,7 +53,7 @@ export function Navbar({ mobileMenuOpen, onOpenMenu, onOpenImport }: NavbarProps
         >
           <span className="grid h-9 w-9 place-items-center overflow-hidden rounded-xl border border-line bg-paper shadow-sm">
             <img
-              src="/manus-storage/bolsa-clara-logo-v2_3f7cd8ad.png"
+              src="/bolsa-logo.svg"
               alt=""
               className="h-8 w-8 object-contain"
             />
@@ -70,7 +72,7 @@ export function Navbar({ mobileMenuOpen, onOpenMenu, onOpenImport }: NavbarProps
 
         <div className="ml-auto flex min-w-0 items-center gap-2 sm:gap-3">
           <div className="flex shrink-0 items-center gap-1.5">
-            <Layers3 className="h-4 w-4 shrink-0 text-rubber sm:hidden" aria-hidden="true" />
+
             <div className="min-w-0">
               <label
                 htmlFor="pactuacao-select"
@@ -79,12 +81,31 @@ export function Navbar({ mobileMenuOpen, onOpenMenu, onOpenImport }: NavbarProps
                 Pactuação
               </label>
               <select
+                id="pactuacao-select-mobile"
+                aria-label="Selecionar ano da pactuação"
+                aria-describedby="pactuacao-status"
+                value={selectedPactuacao}
+                onChange={(event) => setSelectedPactuacao(Number(event.target.value) as PactuacaoAno)}
+                className="h-10 w-[80px] rounded-lg border border-line bg-paper px-2 text-xs font-bold text-ink shadow-sm outline-none hover:border-rubber focus:border-rubber sm:hidden"
+              >
+                {PACTUACAO_ANOS.map((year) => (
+                  <option key={year} value={year}>
+                    {year}
+                  </option>
+                ))}
+              </select>
+              <span
+                aria-hidden="true"
+                title={hasData ? "Pactuação com dados" : "Pactuação sem dados"}
+                className={`h-2 w-2 shrink-0 rounded-full sm:hidden ${hasData ? "bg-rubber" : "bg-ink/20"}`}
+              />
+              <select
                 id="pactuacao-select"
                 aria-label="Selecionar ano da pactuação"
                 aria-describedby="pactuacao-status"
                 value={selectedPactuacao}
                 onChange={(event) => setSelectedPactuacao(Number(event.target.value) as PactuacaoAno)}
-                className="h-10 w-[76px] rounded-lg border border-line bg-paper px-2 text-xs font-bold text-ink shadow-sm outline-none hover:border-rubber focus:border-rubber sm:h-9 sm:w-[172px] sm:text-[11px]"
+                className="hidden h-9 w-[172px] rounded-lg border border-line bg-paper px-2 text-[11px] font-bold text-ink shadow-sm outline-none hover:border-rubber focus:border-rubber sm:block"
               >
                 {PACTUACAO_ANOS.map((year) => (
                   <option key={year} value={year}>
@@ -112,7 +133,7 @@ export function Navbar({ mobileMenuOpen, onOpenMenu, onOpenImport }: NavbarProps
             className="hidden max-w-[220px] items-center gap-2 rounded-full border border-line bg-paper px-3 py-2 font-mono text-[9px] uppercase tracking-[0.09em] text-ink/55 shadow-sm xl:flex"
           >
             <span className={`h-2 w-2 shrink-0 rounded-full ${hasData ? "bg-rubber" : "bg-ink/25"}`} />
-            <span className="truncate">{sourceLabel}</span>
+            <span className="truncate">{sourceShortLabel}</span>
           </div>
 
           <Link

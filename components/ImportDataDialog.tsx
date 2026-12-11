@@ -54,7 +54,7 @@ export function ImportDataDialog({ open, onOpenChange }: ImportDataDialogProps) 
         <Dialog.Overlay className="fixed inset-0 z-[90] bg-ink/45 backdrop-blur-sm data-[state=open]:animate-[fadeUp_220ms_var(--ease-out)]" />
         <Dialog.Content className="fixed left-1/2 top-1/2 z-[100] max-h-[90vh] w-[calc(100%-2rem)] max-w-3xl -translate-x-1/2 -translate-y-1/2 overflow-y-auto rounded-[22px] bg-paper shadow-float focus:outline-none">
           <div className="relative overflow-hidden border-b border-line px-6 py-6 sm:px-8">
-            <div className="absolute inset-y-0 right-0 w-52 opacity-45 [background-image:url('/manus-storage/atlas-civico-records-v2_41d81591.png')] bg-cover bg-center" />
+            <div className="absolute inset-y-0 right-0 hidden w-52 opacity-40 [background-image:url('/ilustracoes/registros.webp')] bg-cover bg-center sm:block" />
             <div className="relative max-w-md">
               <p className="eyebrow">Processamento no navegador</p>
               <Dialog.Title className="mt-2 font-serif text-2xl font-bold text-ink sm:text-3xl">
@@ -65,7 +65,7 @@ export function ImportDataDialog({ open, onOpenChange }: ImportDataDialogProps) 
                 substituída apenas nesta sessão e somente na pactuação seleccionada.
               </Dialog.Description>
             </div>
-            <Dialog.Close className="absolute right-4 top-4 grid h-9 w-9 place-items-center rounded-full bg-paper/80 text-ink/55 backdrop-blur hover:text-ink">
+            <Dialog.Close className="absolute right-4 top-4 grid h-9 w-9 place-items-center rounded-full border border-line bg-paper text-ink/60 shadow-sm transition hover:border-rubber hover:text-ink">
               <X className="h-5 w-5" />
               <span className="sr-only">Fechar</span>
             </Dialog.Close>

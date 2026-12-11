@@ -35,7 +35,7 @@ export function BeneficiaryDetail({ slug, ano }: { slug: string; ano: PactuacaoA
       <main className="mx-auto grid min-h-[calc(100vh-5rem)] max-w-3xl place-items-center px-4 py-10 text-center">
         <div>
           <img
-            src="/manus-storage/atlas-civico-search-v2_2ff186ff.png"
+            src="/ilustracoes/pesquisa.webp"
             alt="Pesquisa em registos"
             className="mx-auto h-52 w-72 object-cover mix-blend-multiply"
           />
@@ -61,9 +61,9 @@ export function BeneficiaryDetail({ slug, ano }: { slug: string; ano: PactuacaoA
 
       <section
         className="sheet relative min-h-[330px] overflow-hidden border border-white/70 bg-cover bg-[80%_center] p-6 sm:p-8 lg:p-10"
-        style={{ backgroundImage: "url('/manus-storage/atlas-civico-beneficiary-v2_0e4923da.png')" }}
+        style={{ backgroundImage: "url('/ilustracoes/beneficiario.webp')" }}
       >
-        <div className="absolute inset-0 bg-[linear-gradient(90deg,#FFFDF8_0%,rgba(255,253,248,0.98)_48%,rgba(255,253,248,0.35)_83%,rgba(255,253,248,0.05)_100%)]" />
+        <div className="absolute inset-0 bg-[linear-gradient(90deg,#FFFDF8_0%,rgba(255,253,248,0.99)_54%,rgba(255,253,248,0.84)_72%,rgba(255,253,248,0.26)_90%,rgba(255,253,248,0.05)_100%)]" />
         <div className="relative flex min-h-[250px] max-w-3xl flex-col justify-between">
           <div>
             <div className="flex flex-wrap items-center gap-2">

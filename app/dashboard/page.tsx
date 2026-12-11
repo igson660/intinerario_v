@@ -30,7 +30,7 @@ import {
 } from "lucide-react";
 
 export default function DashboardPage() {
-  const { stats, records, filteredRecords, sourceLabel, filters, selectedPactuacao, isOfficialBase } = useData();
+  const { stats, records, filteredRecords, sourceLabel, sourceShortLabel, filters, selectedPactuacao, isOfficialBase } = useData();
   if (!records.length) return <PactuacaoEmptyState />;
 
   const isFiltered = filteredRecords.length !== records.length;
@@ -123,10 +123,11 @@ export default function DashboardPage() {
   return (
     <main className="mx-auto max-w-[1720px] px-4 pb-12 pt-5 sm:px-6 sm:pt-7 lg:px-8">
       <section
-        className="sheet relative min-h-[310px] overflow-hidden border border-white/70 bg-cover bg-[76%_center] p-6 sm:p-8 lg:p-10"
-        style={{ backgroundImage: "url('/manus-storage/atlas-civico-hero_20ed6f2e.png')" }}
+        className="sheet relative min-h-[310px] overflow-hidden border border-white/70 bg-cover bg-[80%_26%] p-6 sm:p-8 lg:p-10"
+        style={{ backgroundImage: "url('/ilustracoes/hero.webp')" }}
       >
-        <div className="absolute inset-0 bg-[linear-gradient(90deg,#FFFDF8_0%,rgba(255,253,248,0.97)_42%,rgba(255,253,248,0.3)_78%,rgba(255,253,248,0.06)_100%)]" />
+        <div className="absolute inset-0 bg-[linear-gradient(180deg,#FFFDF8_0%,rgba(255,253,248,0.96)_55%,rgba(255,253,248,0.82)_78%,rgba(255,253,248,0.55)_100%)] sm:hidden" />
+        <div className="absolute inset-0 hidden bg-[linear-gradient(90deg,#FFFDF8_0%,rgba(255,253,248,0.98)_46%,rgba(255,253,248,0.9)_66%,rgba(255,253,248,0.45)_86%,rgba(255,253,248,0.1)_100%)] sm:block" />
         <div className="relative flex min-h-[230px] max-w-3xl flex-col justify-between">
           <div>
             <div className="flex flex-wrap items-center gap-2">
@@ -148,14 +149,14 @@ export default function DashboardPage() {
           <div className="mt-8 flex flex-wrap items-end gap-x-8 gap-y-4">
             <div>
               <p className="eyebrow text-ink/50">Total de recursos</p>
-              <p className="metric-number mt-2 text-[40px] font-bold leading-none tracking-[-0.035em] text-rubber sm:text-[54px]">
+              <p className="metric-number mt-2 text-[clamp(26px,7.6vw,40px)] font-bold leading-none tracking-[-0.035em] text-rubber sm:text-[54px]">
                 {formatCurrency(stats.totalRecursos)}
               </p>
             </div>
             <div className="mb-1 max-w-[270px] border-l border-line pl-4 text-[11px] leading-5 text-ink/52">
               {formatNumber(stats.totalPagamentos)} pagamentos em {formatNumber(stats.totalGruposBeneficiarioProcesso)} grupos beneficiário–processo na vista atual.
               <span className="mt-1 block truncate font-mono text-[9px] uppercase tracking-[0.08em] text-ink/38" title={sourceLabel}>
-                Fonte: {sourceLabel}
+                Fonte: {sourceShortLabel}
               </span>
             </div>
           </div>
@@ -212,7 +213,7 @@ export default function DashboardPage() {
 
       <section aria-labelledby="leitura" className="mt-8 grid gap-5 xl:grid-cols-[minmax(0,1.45fr)_minmax(310px,0.55fr)]">
         <div className="sheet relative min-h-[360px] overflow-hidden border border-white/70 bg-paper p-6 sm:p-8">
-          <div className="absolute inset-y-0 right-0 w-[58%] bg-[url('/manus-storage/atlas-civico-records-v2_41d81591.png')] bg-cover bg-center opacity-75" />
+          <div className="absolute inset-y-0 right-0 w-[58%] bg-[url('/ilustracoes/registros.webp')] bg-cover bg-center opacity-75" />
           <div className="absolute inset-0 bg-[linear-gradient(90deg,#FFFDF8_0%,#FFFDF8_43%,rgba(255,253,248,0.84)_62%,rgba(255,253,248,0.18)_100%)]" />
           <div className="relative flex h-full max-w-lg flex-col justify-between">
             <div>
@@ -267,7 +268,7 @@ export default function DashboardPage() {
 
       <footer className="mt-10 flex flex-col gap-3 border-t border-line py-6 text-[10px] leading-5 text-ink/42 sm:flex-row sm:items-center sm:justify-between">
         <p>
-          Fonte: {sourceLabel}. Pactuação {selectedPactuacao}; anos de pagamento {stats.anosPagamento.join(", ") || "não identificados"}.
+          Fonte: {sourceShortLabel}. Pactuação {selectedPactuacao}; anos de pagamento {stats.anosPagamento.join(", ") || "não identificados"}.
         </p>
         <p className="font-mono uppercase tracking-[0.08em]">
           Processamento local · Dados sujeitos à conferência documental

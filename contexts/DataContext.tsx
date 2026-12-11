@@ -34,6 +34,7 @@ interface DataContextValue {
   options: ReturnType<typeof buildFilterOptions>;
   stats: ReturnType<typeof calculateStats>;
   sourceLabel: string;
+  sourceShortLabel: string;
   selectedPactuacao: PactuacaoAno;
   pactuacaoCounts: Record<PactuacaoAno, number>;
   isOfficialBase: boolean;
@@ -73,6 +74,11 @@ export function DataProvider({ children }: { children: ReactNode }) {
   const records = datasets[selectedPactuacao];
   const sourceLabel = sources[selectedPactuacao] || "Nenhum conjunto importado";
   const isOfficialBase = officialFlags[selectedPactuacao];
+  const sourceShortLabel = isOfficialBase
+    ? `SICAF · Pactuação ${selectedPactuacao}`
+    : sources[selectedPactuacao]
+      ? `Base importada · ${selectedPactuacao}`
+      : "Sem base carregada";
   const pactuacaoCounts = useMemo(
     () =>
       Object.fromEntries(
@@ -140,6 +146,7 @@ export function DataProvider({ children }: { children: ReactNode }) {
       options,
       stats,
       sourceLabel,
+      sourceShortLabel,
       selectedPactuacao,
       pactuacaoCounts,
       isOfficialBase,
@@ -157,6 +164,7 @@ export function DataProvider({ children }: { children: ReactNode }) {
       options,
       stats,
       sourceLabel,
+      sourceShortLabel,
       selectedPactuacao,
       pactuacaoCounts,
       isOfficialBase,

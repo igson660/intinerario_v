@@ -76,7 +76,7 @@ export default function SearchPage() {
   return (
     <main className="mx-auto max-w-[1520px] px-4 pb-12 pt-6 sm:px-6 lg:px-8">
       <section className="sheet relative overflow-hidden border border-white/70 p-6 sm:p-8">
-        <div className="absolute inset-y-0 right-0 hidden w-[42%] bg-[url('/manus-storage/atlas-civico-search-v2_2ff186ff.png')] bg-cover bg-center opacity-52 md:block" />
+        <div className="absolute inset-y-0 right-0 hidden w-[42%] bg-[url('/ilustracoes/pesquisa.webp')] bg-cover bg-center opacity-52 md:block" />
         <div className="absolute inset-0 bg-[linear-gradient(90deg,#FFFDF8_0%,#FFFDF8_55%,rgba(255,253,248,0.55)_100%)]" />
         <div className="relative max-w-3xl">
           <p className="eyebrow">Consulta individual</p>
@@ -226,7 +226,7 @@ export default function SearchPage() {
           <div className="grid min-h-[440px] place-items-center p-8 text-center">
             <div className="max-w-md">
               <img
-                src="/manus-storage/atlas-civico-search-v2_2ff186ff.png"
+                src="/ilustracoes/pesquisa.webp"
                 alt="Ilustração de pesquisa em registos"
                 className="mx-auto h-44 w-60 object-cover mix-blend-multiply"
               />
@@ -273,11 +273,11 @@ function DesktopRow({ record, pactuacao }: { record: Beneficiario; pactuacao: nu
           {record.nome}
         </Link>
       </td>
-      <td className="px-5 py-4 font-mono text-[10px] text-ink/58">{formatCpf(record.cpf)}</td>
+      <td className="whitespace-nowrap px-5 py-4 font-mono text-[10px] text-ink/58">{formatCpf(record.cpf)}</td>
       <td className="max-w-[280px] px-5 py-4 text-[11px] font-semibold text-ink/55">
         <span className="line-clamp-2">{record.curso}</span>
       </td>
-      <td className="px-5 py-4 font-mono text-[10px] text-ink/52">{record.processoSei || "—"}</td>
+      <td className="whitespace-nowrap px-5 py-4 font-mono text-[10px] text-ink/52">{record.processoSei || "—"}</td>
       <td className="px-5 py-4 text-center font-mono text-[10px] text-ink/58">{record.quantidadePagamentos}</td>
       <td className="whitespace-nowrap px-5 py-4 font-mono text-[10px] font-semibold text-rubber">{formatCurrency(record.valorTotalRecebido)}</td>
       <td className="px-5 py-4 text-right">
